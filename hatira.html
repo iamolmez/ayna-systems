@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Hatira - AYNA SYSTEMS</title>
+  <link rel="icon" type="image/png" href="img/oreon_icon_e1_color.png">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: #1c7a82;
+      color: #16283a;
+      font-family: Verdana, Geneva, Tahoma, sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .sheet {
+      width: calc(100% - 16px);
+      max-width: 620px;
+      margin: 22px auto 28px;
+      background: #f4efe0;
+      border: 2px solid #0a2236;
+      box-shadow: 5px 5px 0 rgba(7, 25, 42, 0.38);
+    }
+
+    header {
+      padding: 20px 22px 16px;
+      background: #123f63;
+      border-bottom: 5px solid #d6a24a;
+      color: #f4efe0;
+      text-align: center;
+    }
+
+    .brand-mark {
+      margin: 0 0 8px;
+      color: #8ad4d2;
+      font: bold 12px/1.4 "Courier New", Courier, monospace;
+      letter-spacing: 0.16em;
+    }
+
+    h1 {
+      margin: 0 0 4px;
+      color: #fffaf0;
+      font: bold 26px/1.2 Georgia, "Times New Roman", serif;
+      letter-spacing: 0.08em;
+    }
+
+    .tagline {
+      margin: 0;
+      color: #f0d264;
+      font-size: 14px;
+      font-style: italic;
+    }
+
+    main {
+      padding: 20px 22px 6px;
+    }
+
+    .intro {
+      margin: 0 0 18px;
+      padding: 12px 14px;
+      background: #fffaf0;
+      border-left: 5px solid #d6a24a;
+      color: #1b2a3a;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .intro p {
+      margin: 0;
+    }
+
+    .shelf-label {
+      margin: 0 0 8px;
+      color: #0b4d78;
+      font: bold 12px/1.4 "Courier New", Courier, monospace;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .kept-list {
+      margin: 0 0 8px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .kept {
+      margin: 0 0 12px;
+      padding: 11px 13px 10px;
+      background: #fffaf0;
+      border: 2px solid #123f63;
+    }
+
+    .kept-line {
+      margin: 0;
+      color: #16283a;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .kept-no {
+      display: inline-block;
+      margin-right: 2px;
+      padding: 1px 6px;
+      background: #123f63;
+      color: #f4efe0;
+      font: bold 12px/1.5 "Courier New", Courier, monospace;
+      letter-spacing: 0.04em;
+    }
+
+    .kept-on {
+      margin: 6px 0 0;
+      color: #5a5646;
+      font: 12px/1.4 "Courier New", Courier, monospace;
+    }
+
+    .kept-pending {
+      background: #ece4d0;
+      border: 2px dashed #8f8468;
+    }
+
+    .kept-pending .kept-line {
+      color: #5a5646;
+    }
+
+    .kept-pending .kept-no {
+      background: #7a715c;
+      color: #f4efe0;
+    }
+
+    footer {
+      margin: 10px 22px 0;
+      padding: 14px 0 18px;
+      border-top: 2px dotted #c9b88f;
+      color: #4b4a42;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    footer p {
+      margin: 0 0 6px;
+    }
+
+    footer .foot-links {
+      font-size: 12px;
+    }
+
+    footer a:link {
+      color: #0b4d78;
+    }
+
+    footer a:visited {
+      color: #6b3f78;
+    }
+
+    footer a:hover {
+      color: #b5462f;
+    }
+
+    @media (max-width: 420px) {
+      header {
+        padding: 16px 14px 13px;
+      }
+
+      h1 {
+        font-size: 22px;
+      }
+
+      .tagline {
+        font-size: 13px;
+      }
+
+      main {
+        padding: 16px 14px 4px;
+      }
+
+      .kept {
+        padding: 10px 10px 9px;
+      }
+
+      .kept-line {
+        font-size: 14px;
+      }
+
+      footer {
+        margin: 10px 14px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <header>
+      <p class="brand-mark">AYNA SYSTEMS &middot; HATIRA</p>
+      <h1>HATIRA</h1>
+      <p class="tagline">hatıra: a keepsake. something kept so that someone will remember.</p>
+    </header>
+
+    <main>
+      <div class="intro">
+        <p>From time to time a customer asks us to keep something for them. We do not charge for the shelf. We only write down what it was, so that whoever comes for it knows what they are taking.</p>
+      </div>
+
+      <p class="shelf-label">On the shelf</p>
+      <ol class="kept-list">
+        <li class="kept" id="kept-1">
+          <p class="kept-line"><span class="kept-no">kept 1</span> — One sentence: 'we'll go on Sunday if it doesn't rain.' — <em>kept for a lady who telephoned from the hall.</em></p>
+          <p class="kept-on">kept on: 4 October 1998</p>
+        </li>
+        <li class="kept" id="kept-2">
+          <p class="kept-line"><span class="kept-no">kept 2</span> — Rice, the way Elif likes it.</p>
+          <p class="kept-on">kept on: 19 October 1998</p>
+        </li>
+        <li class="kept" id="kept-3">
+          <p class="kept-line"><span class="kept-no">kept 3</span> — Cracked glass, at every dinner since 1987.</p>
+          <p class="kept-on">kept on: 2 November 1998</p>
+        </li>
+        <!-- kept 4: pending -->
+        <li class="kept kept-pending" id="kept-4">
+          <p class="kept-line"><span class="kept-no">kept 4</span> — <em>not kept yet — ask again.</em></p>
+        </li>
+        <!-- kept 5: pending -->
+        <li class="kept kept-pending" id="kept-5">
+          <p class="kept-line"><span class="kept-no">kept 5</span> — <em>not kept yet — ask again.</em></p>
+        </li>
+        <!-- kept 6: pending -->
+        <li class="kept kept-pending" id="kept-6">
+          <p class="kept-line"><span class="kept-no">kept 6</span> — <em>not kept yet — ask again.</em></p>
+        </li>
+        <!-- kept 7: pending -->
+        <li class="kept kept-pending" id="kept-7">
+          <p class="kept-line"><span class="kept-no">kept 7</span> — <em>not kept yet — ask again.</em></p>
+        </li>
+      </ol>
+    </main>
+
+    <footer>
+      <p>We are not responsible for what is kept.</p>
+      <p class="foot-links"><a href="index.html">Ayna Systems home page</a></p>
+    </footer>
+  </div>
+</body>
+</html>

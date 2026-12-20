@@ -1,0 +1,6 @@
+# ayna-systems — robots, please go away. this is a 1998 site.
+User-agent: *
+Disallow: /hatira.html
+Disallow: /kayit.html
+# nothing here is a secret. it is only old.
+# chair seven: G
