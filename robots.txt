@@ -4,3 +4,4 @@ Disallow: /hatira.html
 Disallow: /kayit.html
 # nothing here is a secret. it is only old.
 # chair seven: G
+# the shop closed in the spring. the page did not.
