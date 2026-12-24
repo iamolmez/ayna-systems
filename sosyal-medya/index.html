@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Sosyal Medya Masası · Layer 7</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23123a5c'/%3E%3Crect x='3' y='3' width='10' height='7' fill='%23e7c477'/%3E%3Crect x='5' y='11' width='6' height='2' fill='%23f4efe0'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <div class="kicker">LAYER 7 · PACK 1 · SOSYAL MEDYA MASASI</div>
+      <h1>Günlük içerik, tek ekranda.</h1>
+      <p class="sub">Videoyu tam kalite indir · metni kopyala · yapıldı olarak işaretle</p>
+    </div>
+    <div class="headmeta" id="headMeta"></div>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Bölümler">
+    <button class="tab" data-act="nav" data-view="today">Bugün</button>
+    <button class="tab" data-act="nav" data-view="calendar">Takvim</button>
+    <button class="tab" data-act="nav" data-view="library">Kütüphane</button>
+    <button class="tab" data-act="nav" data-view="packages">Paketler &amp; İndir</button>
+    <button class="tab" data-act="nav" data-view="notes">Notlar / Yeni</button>
+  </nav>
+</header>
+<main id="app"></main>
+<div id="modal" class="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-label="Video önizleme">
+    <div class="modal-head"><strong id="modalTitle"></strong><button class="btn ghost small" id="modalClose" type="button">Kapat ✕</button></div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+<footer class="foot">
+  <span id="footInfo"></span> ·
+  <a href="https://github.com/iamolmez/ayna-systems/releases/tag/sosyal-medya-gunluk" target="_blank" rel="noopener">GitHub indirmeler</a> ·
+  <a href="../medya-kiti-v2/index.html">Medya Kiti v2</a> ·
+  <a href="../medya-kiti-v2/videolar.html">480p video önizlemeleri</a>
+</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
