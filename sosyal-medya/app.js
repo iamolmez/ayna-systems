@@ -38,6 +38,7 @@
   function addDays(iso, n) { const d = parseISO(iso); d.setDate(d.getDate() + n); return isoOf(d); }
   function fmtDateLong(dt) { return dt.getDate() + " " + MONTHS[dt.getMonth()] + " " + dt.getFullYear() + ", " + WD[dt.getDay()]; }
   function fmtDateShort(iso) { const d = parseISO(iso); return d.getDate() + " " + MONTHS[d.getMonth()] + " " + d.getFullYear(); }
+  function fmtViews(n) { return Number(n || 0).toLocaleString("tr-TR"); }
 
   const BASE_DAYS = (DATA.days || []).slice();
   const BASE_MAP = {};
@@ -216,7 +217,46 @@
     }
     h += '<div class="today-links"><span>Hızlı:</span><button class="copy" type="button" data-act="nav" data-view="calendar">Tüm takvim</button><button class="copy" type="button" data-act="nav" data-view="library">Kütüphane / videolar</button><button class="copy" type="button" data-act="nav" data-view="packages">Paketler</button>';
     if ((DATA.bonus || []).length) h += '<button class="copy" type="button" data-act="goto-bonus">Bonus dikey klipler (' + DATA.bonus.length + ")</button>";
+    h += '<button class="copy" type="button" data-act="nav" data-view="views">İzlenmeler</button>';
     h += "</div>";
+    app.innerHTML = h;
+  }
+
+  function renderViews() {
+    const V = DATA.views || { platforms: [], total_views: 0, updated_at: "", note: "" };
+    let h = '<div class="views-hero"><div><div class="vh-label">Toplam görüntülenme</div><div class="vh-total">' + fmtViews(V.total_views) + '</div></div><div class="vh-meta">' + esc(V.note || "") + '<br><b>Son güncelleme:</b> ' + esc(V.updated_at || "—") + '</div></div>';
+    if (!(V.platforms || []).length) {
+      h += '<div class="empty"><b>Henüz izlenme verisi çekilmedi.</b><br><code>python3 tools/sosyal_izlenme.py</code> çalıştırıp siteyi yeniden üret.</div>';
+    }
+    for (const p of (V.platforms || [])) {
+      const items = (p.items || []);
+      const ptotal = items.reduce((s, it) => s + (Number(it.views) || 0), 0);
+      h += '<section class="plat ' + esc(p.id || "") + '"><div class="plat-head"><div class="plat-name"><span class="plat-dot"></span>' + esc(p.name || p.id || "") + '</div><div class="plat-total">' + fmtViews(ptotal) + ' <small>görüntülenme</small></div></div>';
+      if ((p.profiles || []).length) {
+        h += '<div class="plat-profiles">';
+        for (const pr of p.profiles) {
+          h += '<a class="profile-chip" href="' + esc(pr.url || "#") + '" target="_blank" rel="noopener"><b>' + esc(pr.handle || pr.name || "") + '</b>' + (pr.name && pr.name !== pr.handle ? ' · ' + esc(pr.name) : "") + (pr.meta ? ' · ' + esc(pr.meta) : "") + '</a>';
+        }
+        h += '</div>';
+      }
+      if (p.note) h += '<div class="plat-note">' + esc(p.note) + '</div>';
+      if (items.length) {
+        const sorted = items.slice().sort((a, b) => (Number(b.views) || 0) - (Number(a.views) || 0));
+        sorted.forEach((it, idx) => {
+          const meta = [];
+          if (it.channel) meta.push(it.channel);
+          if (it.date) meta.push(it.date);
+          if (it.likes !== null && it.likes !== undefined) meta.push(fmtViews(it.likes) + " beğeni");
+          if (it.comments !== null && it.comments !== undefined) meta.push(fmtViews(it.comments) + " yorum");
+          if (it.extra) meta.push(it.extra);
+          h += '<a class="view-row" href="' + esc(it.url) + '" target="_blank" rel="noopener"><span class="vrank">' + (idx + 1) + '</span><span class="vviews">' + fmtViews(it.views) + '<small>görüntülenme</small></span><span class="vbody"><span class="vtitle">' + esc(it.title) + '</span><span class="vmeta">' + esc(it.handle || "") + (meta.length ? ' · ' + esc(meta.join(" · ")) : "") + '</span></span><span class="vopen">Aç ↗</span></a>';
+        });
+      } else if (!p.note) {
+        h += '<div class="empty">Bu platformda henüz video yok.</div>';
+      }
+      h += '</section>';
+    }
+    h += '<div class="views-refresh">Güncellemek için: <code>python3 tools/sosyal_izlenme.py</code> → <code>python3 tools/sosyal_site.py --build --deploy-dir build/ayna-systems/sosyal-medya</code> → <code>cd build/ayna-systems &amp;&amp; git add sosyal-medya &amp;&amp; git commit -m "İzlenmeler" &amp;&amp; git push</code>. Veriler herkese açık sayfalardan çekilir (YouTube, TikTok, Instagram); X hesabı doğrulanamadı.</div>';
     app.innerHTML = h;
   }
 
@@ -307,6 +347,7 @@
     document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.view === state.view));
     renderHeader();
     if (state.view === "calendar") renderCalendar();
+    else if (state.view === "views") renderViews();
     else if (state.view === "library") renderLibrary();
     else if (state.view === "packages") renderPackages();
     else if (state.view === "notes") renderNotes();

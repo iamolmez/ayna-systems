@@ -143,3 +143,40 @@ libgrid{display:block}
   .libgrid,.pkg-grid{grid-template-columns:1fr}
   .dlabel{font-size:22px}
 }
+
+/* İzlenmeler */
+.views-hero{background:var(--white);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:9px;padding:14px 16px;margin-bottom:16px;display:flex;gap:12px 24px;flex-wrap:wrap;align-items:flex-end;justify-content:space-between}
+.vh-label{font-size:11px;letter-spacing:.9px;text-transform:uppercase;color:var(--muted);font-weight:800;margin-bottom:4px}
+.vh-total{font-family:"K7Pixel",monospace;font-size:52px;line-height:.95;color:var(--navy)}
+.vh-meta{font-size:12.5px;color:var(--muted);max-width:560px;line-height:1.55}
+.vh-meta b{color:var(--navy)}
+.plat{background:var(--white);border:1px solid var(--line);border-radius:9px;padding:12px 14px;margin-bottom:14px}
+.plat-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.plat-name{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:800;color:var(--navy)}
+.plat-dot{width:11px;height:11px;border-radius:99px;background:var(--teal);flex:none}
+.plat.youtube .plat-dot{background:#c4302b}.plat.tiktok .plat-dot{background:#171717}.plat.instagram .plat-dot{background:#a8428c}.plat.x .plat-dot{background:#333}
+.plat-total{font-family:"K7Pixel",monospace;font-size:28px;line-height:1;color:var(--teal)}
+.plat-total small{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;font-size:11px;color:var(--muted);font-weight:600}
+.plat-profiles{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:9px}
+.profile-chip{font-size:11.5px;background:var(--cream);border:1px solid var(--line);border-radius:6px;padding:3px 8px;color:var(--navy);text-decoration:none}
+.profile-chip:hover{border-color:var(--navy);background:#f7f2e2}
+.profile-chip b{font-weight:800}
+.view-row{display:flex;align-items:center;gap:10px;padding:9px 4px;border-top:1px solid var(--line);text-decoration:none;color:inherit}
+.view-row:hover{background:#f7f4ea}
+.vrank{font-family:"K7Pixel",monospace;font-size:22px;color:var(--gold);width:28px;text-align:center;flex:none}
+.vviews{font-family:"K7Pixel",monospace;font-size:29px;line-height:1;color:var(--navy);min-width:96px;text-align:right;flex:none}
+.vviews small{display:block;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;font-size:9.5px;letter-spacing:.4px;color:var(--muted);margin-top:3px;text-transform:uppercase}
+.vbody{flex:1;min-width:0}
+.vtitle{display:block;font-size:13.5px;font-weight:700;color:var(--navy);line-height:1.35;word-break:break-word}
+.vmeta{display:block;font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.4;word-break:break-word}
+.vopen{font-size:11.5px;color:var(--teal);font-weight:700;flex:none;white-space:nowrap}
+.plat-note{font-size:12.5px;color:#5a4a2c;background:#fbf3dc;border:1px solid #e6d3a1;border-radius:6px;padding:8px 10px;line-height:1.5}
+.views-refresh{background:var(--white);border:1px dashed var(--line);border-radius:8px;padding:10px 12px;margin-top:14px;font-size:12px;color:var(--muted);line-height:1.7}
+.views-refresh code{background:var(--cream);border:1px solid var(--line);border-radius:4px;padding:1px 5px;font-size:11.5px;word-break:break-all;color:var(--navy)}
+@media (max-width:720px){
+  .vh-total{font-size:42px}
+  .vrank{display:none}
+  .vviews{min-width:74px;font-size:25px}
+  .vopen{display:none}
+  .plat{padding:10px 10px}
+}
